@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Who's Most Likely To - Adult Spicy Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  header, main {
+    padding: 20px;
+    text-align: center;
+  }
+  h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+  }
+  #ageModal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.8);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 9999;
+  }
+  #ageContent {
+    background-color: #222;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  button {
+    background-color: #4CAF50;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  button:hover {
+    background-color: #45a049;
+  }
+  .question-section {
+    margin-top: 40px;
+  }
+  #question {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+  .players {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  .player-btn {
+    padding: 15px 25px;
+    font-size: 1em;
+    border: none;
+    background-color: #ff4d4d;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .player-btn:hover {
+    background-color: #e63939;
+  }
+  #results {
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Age Verification Popup -->
+<div id="ageModal">
+  <div id="ageContent">
+    <h2>Are you over 18?</h2>
+    <button onclick="verifyAge()">Yes, I am over 18</button>
+  </div>
+</div>
+
+<header>
+  <h1>Who's Most Likely To? - Spicy & Adult Edition</h1>
+</header>
+
+<main>
+  <div class="question-section">
+    <div id="question">Loading question...</div>
+    <div class="players">
+      <button class="player-btn" onclick="vote('Player 1')">Player 1</button>
+      <button class="player-btn" onclick="vote('Player 2')">Player 2</button>
+      <button class="player-btn" onclick="vote('Player 3')">Player 3</button>
+      <button class="player-btn" onclick="vote('Player 4')">Player 4</button>
+    </div>
+  </div>
+  <div id="results"></div>
+</main>
+
+<script>
+const questions = [
+  "Who is most likely to hook up with a stranger at a party?",
+  "Who would most likely send an explicit message?",
+  "Who is most likely to cheat in a game?",
+  "Who would most likely flash someone?",
+  "Who is most likely to get drunk and embarrass themselves?",
+  "Who is most likely to have a naughty secret?",
+  "Who's most likely to sneak out for a late-night rendezvous?",
+  "Who would most likely appear in an adult video?",
+  "Who is most likely to flirt with the bartender?",
+  "Who's most likely to forget their partner's name during intimacy?"
+];
+
+let currentQuestion = "";
+let votes = { "Player 1": 0, "Player 2": 0, "Player 3": 0, "Player 4": 0 };
+
+function verifyAge() {
+  document.getElementById('ageModal').style.display = 'none';
+  loadQuestion();
+}
+
+function loadQuestion() {
+  currentQuestion = questions[Math.floor(Math.random() * questions.length)];
+  document.getElementById('question').innerText = currentQuestion;
+  // Reset votes
+  votes = { "Player 1": 0, "Player 2": 0, "Player 3": 0, "Player 4": 0 };
+  document.getElementById('results').innerHTML = '';
+}
+
+function vote(player) {
+  votes[player]++;
+  displayResults();
+}
+
+function displayResults() {
+  let totalVotes = Object.values(votes).reduce((a, b) => a + b, 0);
+  let resultHTML = "<h3>Current Votes:</h3><ul>";
+  for (let player in votes) {
+    resultHTML += `<li>${player}: ${votes[player]} vote(s)</li>`;
+  }
+  resultHTML += `</ul><p>Total votes: ${totalVotes}</p>`;
+  document.getElementById('results').innerHTML = resultHTML;
+}
+
+// Initialize on load
+window.onload = () => {
+  // Wait for age verification
+};
+</script>
+
+</body>
+</html>
